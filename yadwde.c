@@ -672,13 +672,17 @@ static void load_dock(void) {
         fclose(f);
     }
     if (nitems) return;
-    add_item("Terminal", "st", "st-256color", "#2b3a44", ">_");
+    char cmd[256];
+    add_item("Terminal", terminal, "st-256color", "#2b3a44", ">_");
     add_item("Browser", "firefox", "firefox", "#d1520f", "@");
-    add_item("Matrix", "st -c Matrix -e yadwsh -c cmatrix", "Matrix", "#0f7a3b", "01");
-    add_item("Snake", "st -c Snake -e yadwsh -c snake", "Snake", "#6b9a1d", "S");
-    add_item("Monitor", "st -c Monitor -e top", "Monitor", "#7a3fa0", "%");
-    add_item("About", "st -c About -g 72x20 -e sh -c 'clear; fastfetch; printf \"\\n  press Enter to close\"; read x'",
-             "About", "#1f7f99", "Y");
+    snprintf(cmd, sizeof cmd, "%s -c Matrix -e yadwsh -c cmatrix", terminal);
+    add_item("Matrix", cmd, "Matrix", "#0f7a3b", "01");
+    snprintf(cmd, sizeof cmd, "%s -c Snake -e yadwsh -c snake", terminal);
+    add_item("Snake", cmd, "Snake", "#6b9a1d", "S");
+    snprintf(cmd, sizeof cmd, "%s -c Monitor -e top", terminal);
+    add_item("Monitor", cmd, "Monitor", "#7a3fa0", "%");
+    snprintf(cmd, sizeof cmd, "%s -c About -g 72x20 -e sh -c 'clear; fastfetch; printf \"\\n  press Enter to close\"; read x'", terminal);
+    add_item("About", cmd, "About", "#1f7f99", "Y");
 }
 
 /* ---------- keys ---------- */
@@ -825,7 +829,7 @@ static int wm_check(Display *d, XErrorEvent *e) { (void)d; (void)e; other_wm = 1
 int main(void) {
     if (!(dpy = XOpenDisplay(NULL))) { fprintf(stderr, "yadwde: no X display\n"); return 1; }
     signal(SIGCHLD, SIG_IGN);
-    if (in_path("st")) terminal = "st";
+    if (in_path("st")) terminal = "st -f monospace:size=12";
     else if (in_path("xterm")) terminal = "xterm";
     scr = DefaultScreen(dpy);
     root = RootWindow(dpy, scr);
