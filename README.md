@@ -1,5 +1,8 @@
 # yadwde: the yadwOS desktop
 
+> **Moved:** yadwde now lives in [yadw-userland](https://github.com/walizka/yadw-userland), rewritten as its own
+> compositor with animations, real icons and an About app. This repo keeps the first version.
+
 The desktop of [yadwOS PC](https://github.com/walizka/yadwos-pc), written from scratch: one small C program
 on X11 (about 900 lines, Xlib + Xft) that is the whole desktop, macOS-style.
 
