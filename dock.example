@@ -1,0 +1,9 @@
+# yadwde dock: copy to ~/.config/yadwde/dock and edit.
+# One app per line:  Name | command | window class | #color | icon text
+# Apps whose program isn't installed are hidden. The window class (see `xprop WM_CLASS`) lets the dock
+# show a dot under running apps and bring their window back when clicked.
+Terminal | st                                   | st-256color | #2b3a44 | >_
+Browser  | firefox                              | firefox     | #d1520f | @
+Matrix   | st -c Matrix -e yadwsh -c cmatrix    | Matrix      | #0f7a3b | 01
+Snake    | st -c Snake -e yadwsh -c snake       | Snake       | #6b9a1d | S
+Monitor  | st -c Monitor -e top                 | Monitor     | #7a3fa0 | %
